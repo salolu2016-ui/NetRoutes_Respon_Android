@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NetRoutes_Dis_Nav</string>
+
+    <string name="slogan">Donde las conexiones se convierten en rutas</string>
+    <string name="invitacion">Completa tu perfil y comienza a crear nuevas conexiones.</string>
+
+    <string name="btn_ingresar">Ingresar</string>
+    <string name="btn_enviar">Enviar</string>
+    <string name="btn_cancelar">Cancelar</string>
+    <string name="btn_agendar">Agendar</string>
+
+    <string name="tv_nombre">Nombre</string>
+    <string name="hint_nombre">Ingresa tu nombre</string>
+
+    <string name="tv_email">Correo electrónico</string>
+    <string name="hint_email">Ingresa tu correo electrónico</string>
+
+    <string name="tv_contrasena">Contraseña</string>
+    <string name="hint_contrasena">Crea una contraseña</string>
+
+    <string name="tv_telefono">Teléfono</string>
+    <string name="hint_telefono">Ingresa tu teléfono</string>
+
+    <string name="tv_contacto">Contacto</string>
+    <string name="hint_contacto">Selecciona un contacto</string>
+</resources>

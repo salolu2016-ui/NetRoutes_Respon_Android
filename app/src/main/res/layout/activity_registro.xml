@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+Tarea 3
+Diana Luna
+Diplomado de Diseño y Programación de Apps
+ING2451 - PROGRAMACIÓN DE APPS PARA ANDROID - (A74)
+14/06/2026
+Reto de aprendizaje 3. Aplicación para gestionar contactos en Android: NetRoutes
+
+Aplicación Android desarrollada para la gestión de contactos y el agendamiento de citas utilizando una base de datos local SQLite implementada mediante Room.
+
+La aplicación permite al usuario:
+
+1. Crear, visualizar, editar y eliminar contactos mediante operaciones CRUD almacenadas en la base de datos local.
+
+2. Gestionar la información de los contactos incluyendo nombre, empresa, teléfono y correo electrónico, con validaciones de datos para garantizar la integridad de la información.
+
+3. Consultar los contactos registrados a través de un RecyclerView con opciones de visualización, edición y eliminación.
+
+4. Seleccionar contactos almacenados en la base de datos para el agendamiento de citas mediante un Spinner conectado dinámicamente a Room.
+
+5. Programar citas virtuales o presenciales, seleccionar fecha y hora, registrar direcciones para reuniones presenciales y visualizar una confirmación con el resumen completo de la cita.
+-->
+
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".RegistroActivity"
+    tools:ignore="ExtraText">
+
+    <!-- Banner de NetRoutes -->
+
+    <ImageView
+        android:id="@+id/imageView3"
+        android:layout_width="424dp"
+        android:layout_height="148dp"
+        app:srcCompat="@drawable/banner_netroutes" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:orientation="horizontal">
+
+        <Space
+            android:layout_width="28dp"
+            android:layout_height="42dp" />
+
+        <!--
+        Mensaje introductorio que orienta al usuario sobre el objetivo
+        del formulario de registro.
+        -->
+        <TextView
+            android:layout_width="416dp"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/montserrat_bold"
+            android:gravity="fill_horizontal"
+            android:hint="@string/invitacion"
+            android:text="Completa tu perfil y comienza\n a crear nuevas conexiones:"
+            android:textColor="@color/turquesa"
+            android:textSize="22sp" />
+
+    </LinearLayout>
+
+    <TableRow
+        android:layout_width="match_parent"
+        android:layout_height="28dp">
+
+    </TableRow>
+
+    <!--
+    Etiqueta descriptiva para el ingreso del nombre completo del usuario.
+    -->
+    <TextView
+        android:id="@+id/labelnombre"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:drawableStart="@drawable/ic_addperson"
+        android:drawablePadding="10dp"
+        android:fontFamily="@font/montserrat_bold"
+        android:gravity="left"
+        android:paddingLeft="20dp"
+        android:text="Nombre:"
+        android:textColor="@color/turquesa"
+        android:textSize="24sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:orientation="horizontal">
+
+        <Space
+            android:layout_width="30dp"
+            android:layout_height="42dp" />
+
+        <!--
+        Campo de texto destinado al ingreso del nombre del usuario.
+        -->
+        <EditText
+            android:id="@+id/et_nombre"
+            android:layout_width="384dp"
+            android:layout_height="wrap_content"
+            android:ems="10"
+            android:hint="@string/hint_nombre"
+            android:inputType="text" />
+    </LinearLayout>
+
+    <TableRow
+        android:layout_width="match_parent"
+        android:layout_height="10dp" />
+
+    <!-- Ingreso de E-mail -->
+    <TextView
+        android:id="@+id/labelemail"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:drawableStart="@drawable/ic_useremail"
+        android:drawablePadding="10dp"
+        android:fontFamily="@font/montserrat_bold"
+        android:gravity="left"
+        android:paddingLeft="20dp"
+        android:text="E-mail:"
+        android:textColor="@color/turquesa"
+        android:textSize="24sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:orientation="horizontal">
+
+        <Space
+            android:layout_width="30dp"
+            android:layout_height="42dp" />
+
+        <EditText
+            android:id="@+id/et_email"
+            android:layout_width="384dp"
+            android:layout_height="wrap_content"
+            android:ems="10"
+            android:hint="@string/hint_email"
+            android:inputType="text" />
+    </LinearLayout>
+
+    <TableRow
+        android:layout_width="match_parent"
+        android:layout_height="10dp" />
+
+    <!-- Ingreso de Password -->
+    <TextView
+        android:id="@+id/labelpassword"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:drawableStart="@drawable/ic_password"
+        android:drawablePadding="10dp"
+        android:fontFamily="@font/montserrat_bold"
+        android:gravity="left"
+        android:paddingLeft="20dp"
+        android:text="Password:"
+        android:textColor="@color/turquesa"
+        android:textSize="24sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="43dp"
+        android:orientation="horizontal">
+
+        <Space
+            android:layout_width="30dp"
+            android:layout_height="42dp" />
+
+        <EditText
+            android:id="@+id/et_password"
+            android:layout_width="384dp"
+            android:layout_height="wrap_content"
+            android:ems="10"
+            android:hint="@string/hint_contrasena"
+            android:inputType="text" />
+    </LinearLayout>
+
+    <TableRow
+        android:layout_width="match_parent"
+        android:layout_height="10dp" />
+
+    <!-- Ingreso de Teléfono -->
+    <TextView
+        android:id="@+id/labeltelefono"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:drawableStart="@drawable/ic_userphone"
+        android:drawablePadding="10dp"
+        android:fontFamily="@font/montserrat_bold"
+        android:gravity="left"
+        android:paddingLeft="20dp"
+        android:text="Teléfono:"
+        android:textColor="@color/turquesa"
+        android:textSize="24sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="43dp"
+        android:orientation="horizontal">
+
+        <Space
+            android:layout_width="30dp"
+            android:layout_height="42dp" />
+
+        <EditText
+            android:id="@+id/et_telefono"
+            android:layout_width="384dp"
+            android:layout_height="wrap_content"
+            android:ems="10"
+            android:hint="@string/hint_telefono"
+            android:inputType="text" />
+    </LinearLayout>
+
+    <TableRow
+        android:layout_width="match_parent"
+        android:layout_height="27dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="88dp"
+        android:orientation="horizontal">
+
+        <Space
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1" />
+
+        <!--
+        Botón encargado de validar y registrar la información ingresada
+        por el usuario. Al finalizar el registro, redirige a la pantalla
+        de agendamiento.
+        -->
+        <Button
+            android:id="@+id/Enviar"
+            android:layout_width="184dp"
+            android:layout_height="62dp"
+            android:backgroundTint="@color/turquesa_brillante"
+            android:drawableStart="@drawable/ic_addperson"
+            android:drawablePadding="8dp"
+            android:fontFamily="@font/montserrat_bold"
+            android:text="Enviar"
+            android:textColor="#FFFFFF"
+            android:textSize="20dp" />
+
+        <Space
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1" />
+
+
+        <!--
+        Botón que cancela el proceso de registro y retorna al usuario
+        a la pantalla principal de la aplicación.
+        -->
+        <Button
+            android:id="@+id/cancelar1"
+            android:layout_width="184dp"
+            android:layout_height="62dp"
+            android:backgroundTint="@color/turquesa_brillante"
+            android:drawableStart="@drawable/ic_addperson"
+            android:drawablePadding="8dp"
+            android:fontFamily="@font/montserrat_bold"
+            android:text="Cancelar"
+            android:textColor="#FFFFFF"
+            android:textSize="20dp" />
+
+        <Space
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1" />
+    </LinearLayout>
+
+</LinearLayout>
+

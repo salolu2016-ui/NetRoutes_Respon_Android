@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tarea 3
+Diana Luna
+Diplomado de Diseño y Programación de Apps
+ING2451 - PROGRAMACIÓN DE APPS PARA ANDROID - (A74)
+14/06/2026
+Reto de aprendizaje 3. Aplicación para gestionar contactos en Android: NetRoutes
+
+Aplicación Android desarrollada para la gestión de contactos y el agendamiento de citas utilizando una base de datos local SQLite implementada mediante Room.
+
+La aplicación permite al usuario:
+
+1. Crear, visualizar, editar y eliminar contactos mediante operaciones CRUD almacenadas en la base de datos local.
+
+2. Gestionar la información de los contactos incluyendo nombre, empresa, teléfono y correo electrónico, con validaciones de datos para garantizar la integridad de la información.
+
+3. Consultar los contactos registrados a través de un RecyclerView con opciones de visualización, edición y eliminación.
+
+4. Seleccionar contactos almacenados en la base de datos para el agendamiento de citas mediante un Spinner conectado dinámicamente a Room.
+
+5. Programar citas virtuales o presenciales, seleccionar fecha y hora, registrar direcciones para reuniones presenciales y visualizar una confirmación con el resumen completo de la cita.
+-->
+
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".MainActivity"
+    android:gravity="center">
+
+    <TextView
+        android:id="@+id/tvBienvenida"
+        android:layout_width="match_parent"
+        android:layout_height="71dp"
+        android:fontFamily="@font/montserrat_bold"
+        android:gravity="center"
+        android:text="¡Bienvenido!"
+        android:textColor="@color/turquesa"
+        android:textSize="44sp" />
+
+    <TableRow
+        android:layout_width="match_parent"
+        android:layout_height="10dp">
+
+    </TableRow>
+
+    <ImageView
+        android:id="@+id/Logo_NetRoutes"
+        android:layout_width="470dp"
+        android:layout_height="419dp"
+        android:scaleType="fitCenter"
+        app:srcCompat="@drawable/logo_netroutes" />
+
+    <TableRow
+        android:layout_width="match_parent"
+        android:layout_height="14dp" />
+
+    <TextView
+        android:id="@+id/tvSlogan"
+        android:layout_width="327dp"
+        android:layout_height="73dp"
+        android:fontFamily="@font/montserrat_bold"
+        android:gravity="center"
+        android:text="&quot;Donde las conexiones\nse convierten en rutas&quot;"
+        android:textColor="@color/turquesa"
+        android:textSize="24sp" />
+
+    <TableRow
+        android:layout_width="match_parent"
+        android:layout_height="13dp" >
+
+    </TableRow>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="61dp"
+        android:orientation="horizontal">
+
+        <Space
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1" />
+
+        <Button
+            android:id="@+id/Ingresar"
+            android:layout_width="180dp"
+            android:layout_height="62dp"
+            android:backgroundTint="@color/turquesa_brillante"
+            android:drawableStart="@drawable/ic_addperson"
+            android:drawablePadding="8dp"
+            android:fontFamily="@font/montserrat_bold"
+            android:text="Ingresar"
+            android:textColor="#FFFFFF"
+            android:textSize="25dp" />
+
+        <Space
+            android:layout_width="7dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1" />
+
+        <Button
+            android:id="@+id/Registrarse"
+            android:layout_width="wrap_content"
+            android:layout_height="62dp"
+            android:layout_weight="1"
+            android:backgroundTint="@color/turquesa_brillante"
+            android:drawableStart="@drawable/ic_addperson"
+            android:drawablePadding="8dp"
+            android:fontFamily="@font/montserrat_bold"
+            android:text="Registrarse"
+            android:textColor="#FFFFFF"
+            android:textSize="22dp" />
+
+        <Space
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1" />
+    </LinearLayout>
+
+
+</LinearLayout>

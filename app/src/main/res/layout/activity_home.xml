@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tarea 3
+Diana Luna
+Diplomado de Diseño y Programación de Apps
+ING2451 - PROGRAMACIÓN DE APPS PARA ANDROID - (A74)
+14/06/2026
+Reto de aprendizaje 3. Aplicación para gestionar contactos en Android: NetRoutes
+
+Aplicación Android desarrollada para la gestión de contactos y el agendamiento de citas utilizando una base de datos local SQLite implementada mediante Room.
+
+La aplicación permite al usuario:
+
+1. Crear, visualizar, editar y eliminar contactos mediante operaciones CRUD almacenadas en la base de datos local.
+
+2. Gestionar la información de los contactos incluyendo nombre, empresa, teléfono y correo electrónico, con validaciones de datos para garantizar la integridad de la información.
+
+3. Consultar los contactos registrados a través de un RecyclerView con opciones de visualización, edición y eliminación.
+
+4. Seleccionar contactos almacenados en la base de datos para el agendamiento de citas mediante un Spinner conectado dinámicamente a Room.
+
+5. Programar citas virtuales o presenciales, seleccionar fecha y hora, registrar direcciones para reuniones presenciales y visualizar una confirmación con el resumen completo de la cita.
+-->
+
+<ScrollView
+    android:id="@+id/main"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+
+    <LinearLayout
+        android:id="@+id/layoutHomeContenido"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:padding="0dp">
+
+        <!-- Banner de NetRoutes -->
+
+
+        <!-- Imagen Agenda -->
+        <ImageView
+            android:id="@+id/imageView2"
+            android:layout_width="wrap_content"
+            android:layout_height="144dp"
+            app:srcCompat="@drawable/banner_netroutes" />
+
+        <ImageView
+            android:id="@+id/imgAgenda"
+            android:layout_width="176dp"
+            android:layout_height="136dp"
+            android:layout_marginTop="16dp"
+            android:contentDescription="Agenda"
+            android:src="@drawable/foto_agenda_nr" />
+
+        <Button
+            android:id="@+id/btnIrAgenda"
+            android:layout_width="220dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Ir a Agenda"
+            android:textSize="18dp"
+            />
+
+        <!-- Imagen Contactos -->
+        <ImageView
+            android:id="@+id/imgContactos"
+            android:layout_width="176dp"
+            android:layout_height="136dp"
+            android:layout_marginTop="16dp"
+            android:contentDescription="Contactos"
+            android:src="@drawable/foto_contactos_nr" />
+
+        <Button
+            android:id="@+id/btnContactos"
+            android:layout_width="220dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Gestionar Contactos"
+            android:textSize="18dp"
+            />
+
+        <ImageView
+            android:id="@+id/imgCitasProgramadas"
+            android:layout_width="129dp"
+            android:layout_height="127dp"
+            android:layout_gravity="center"
+            android:layout_marginTop="20dp"
+            android:scaleType="centerCrop"
+            app:srcCompat="@drawable/foto_citas_nr" />
+
+        <Button
+            android:id="@+id/btnCitasProgramadas"
+            android:layout_width="180dp"
+            android:layout_height="50dp"
+            android:layout_gravity="center"
+            android:layout_marginTop="10dp"
+            android:backgroundTint="@color/turquesa_brillante"
+            android:fontFamily="@font/montserrat_bold"
+            android:text="Tus citas"
+            android:textColor="@android:color/white"
+            android:textSize="16sp" />
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="8dp" />
+
+        <LinearLayout
+            android:layout_width="352dp"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1" />
+
+            <Button
+                android:id="@+id/btnSalir"
+                android:layout_width="117dp"
+                android:layout_height="50dp"
+                android:backgroundTint="@color/turquesa_brillante"
+                android:fontFamily="@font/montserrat_bold"
+                android:text="Salir"
+                android:textColor="@android:color/white"
+                android:textSize="18sp"
+                android:layout_marginBottom="24dp"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+
+
+</ScrollView>

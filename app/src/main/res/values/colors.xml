@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="turquesa_brillante">#00BCD4</color>
+    <color name="turquesa">#0097A7</color>
+    <color name="turquesa_claro">#4DD0E1</color>
+</resources>

@@ -1,0 +1,418 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tarea 3
+Diana Luna
+Diplomado de Diseño y Programación de Apps
+ING2451 - PROGRAMACIÓN DE APPS PARA ANDROID - (A74)
+14/06/2026
+Reto de aprendizaje 3. Aplicación para gestionar contactos en Android: NetRoutes
+
+Aplicación Android desarrollada para la gestión de contactos y el agendamiento de citas utilizando una base de datos local SQLite implementada mediante Room.
+
+La aplicación permite al usuario:
+
+1. Crear, visualizar, editar y eliminar contactos mediante operaciones CRUD almacenadas en la base de datos local.
+
+2. Gestionar la información de los contactos incluyendo nombre, empresa, teléfono y correo electrónico, con validaciones de datos para garantizar la integridad de la información.
+
+3. Consultar los contactos registrados a través de un RecyclerView con opciones de visualización, edición y eliminación.
+
+4. Seleccionar contactos almacenados en la base de datos para el agendamiento de citas mediante un Spinner conectado dinámicamente a Room.
+
+5. Programar citas virtuales o presenciales, seleccionar fecha y hora, registrar direcciones para reuniones presenciales y visualizar una confirmación con el resumen completo de la cita.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".AgendamientoActivity">
+
+    <LinearLayout
+        android:layout_width="409dp"
+        android:layout_height="729dp"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!-- Banner de NetRoutes -->
+        <ImageView
+            android:id="@+id/imageView2"
+            android:layout_width="match_parent"
+            android:layout_height="143dp"
+            app:srcCompat="@drawable/banner_netroutes" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:orientation="horizontal">
+
+            <Space
+                android:layout_width="57dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1" />
+
+            <TextView
+                android:layout_width="349dp"
+                android:layout_height="70dp"
+                android:fontFamily="@font/montserrat_bold"
+                android:gravity="fill_horizontal"
+                android:text="Agenda tu cita:"
+                android:textColor="@color/turquesa"
+                android:textSize="34sp" />
+        </LinearLayout>
+
+        <!--
+   Sección para seleccionar un contacto previamente almacenado
+   en el repositorio ContactoRepository.
+   -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/labelcontacto"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:drawableStart="@drawable/ic_userid"
+                android:drawablePadding="10dp"
+                android:fontFamily="@font/montserrat_bold"
+                android:gravity="left"
+                android:paddingLeft="20dp"
+                android:text="Contacto:"
+                android:textColor="@color/turquesa"
+                android:textSize="24sp" />
+
+            <Space
+                android:layout_width="1dp"
+                android:layout_height="47dp"
+                android:layout_weight="1" />
+
+            <Spinner
+                android:id="@+id/spContacto"
+                android:layout_width="192dp"
+                android:layout_height="48dp"/>
+
+            <Space
+                android:layout_width="1dp"
+                android:layout_height="47dp"
+                android:layout_weight="1" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:orientation="horizontal">
+
+            <!--
+            Grupo de opciones para determinar la modalidad de la cita.
+            El usuario puede elegir entre una reunión virtual o presencial.
+            -->
+            <RadioGroup
+                android:id="@+id/rgTipoCita"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Space
+                    android:layout_width="1dp"
+                    android:layout_height="47dp"
+                    android:layout_weight="1" />
+
+                <RadioButton
+                    android:id="@+id/citavirtual"
+                    android:layout_width="115dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/montserrat_bold"
+                    android:text="Cita Virtual"
+                    android:textColor="@color/turquesa"
+                    android:textSize="18sp"
+                    app:buttonTint="@color/turquesa_brillante" />
+
+                <Space
+                    android:layout_width="1dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1" />
+
+                <!--
+                Mensaje que se muestra únicamente cuando el usuario
+                selecciona la modalidad de cita virtual.
+                -->
+                <RadioButton
+                    android:id="@+id/citapresencial"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/montserrat_bold"
+                    android:text="Cita Presencial"
+                    android:textColor="@color/turquesa"
+                    android:textSize="18sp"
+                    app:buttonTint="@color/turquesa_brillante" />
+
+            </RadioGroup>
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvZoom"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="20dp"
+            android:fontFamily="@font/montserrat_bold"
+            android:text="Cita Virtual por Zoom"
+            android:textColor="@color/turquesa"
+            android:textSize="20sp"
+            android:visibility="gone" />
+
+
+        <!-- Despliegue de Dirección en cita presencial -->
+        <LinearLayout
+            android:id="@+id/layoutDireccion"
+            android:layout_width="match_parent"
+            android:layout_height="67dp"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/labeldireccion"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:drawableStart="@drawable/ic_userphone"
+                android:drawablePadding="10dp"
+                android:fontFamily="@font/montserrat_bold"
+                android:gravity="left"
+                android:paddingLeft="20dp"
+                android:text="Dirección:"
+                android:textColor="@color/turquesa"
+                android:textSize="24sp" />
+
+            <Space
+                android:layout_width="1dp"
+                android:layout_height="47dp"
+                android:layout_weight="1" />
+
+            <EditText
+                android:id="@+id/etDireccion"
+                android:layout_width="182dp"
+                android:layout_height="48dp"
+                android:ems="10"
+                android:gravity="left"
+                android:hint="Ingrese la dirección"
+                android:inputType="textPostalAddress"
+                android:paddingLeft="10dp" />
+
+            <Space
+                android:layout_width="1dp"
+                android:layout_height="47dp"
+                android:layout_weight="1" />
+
+        </LinearLayout>
+
+
+        <!-- Selección de Fecha -->
+        <LinearLayout
+            android:id="@+id/layoutFecha"
+            android:layout_width="343dp"
+            android:layout_height="84dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/labelFecha"
+                android:layout_width="239dp"
+                android:layout_height="wrap_content"
+                android:drawablePadding="10dp"
+                android:fontFamily="@font/montserrat_bold"
+                android:paddingLeft="20dp"
+                android:text="\nFecha de la cita:"
+                android:textColor="@color/turquesa"
+                android:textSize="24sp" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <ImageView
+                android:id="@+id/imgCalendario"
+                android:layout_width="80dp"
+                android:layout_height="76dp"
+                android:layout_marginEnd="20dp"
+                app:srcCompat="@drawable/ic_appointment" />
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvFechaElegida"
+            android:layout_width="match_parent"
+            android:layout_height="23dp"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="5dp"
+            android:layout_marginBottom="5dp"
+            android:fontFamily="@font/montserrat_bold"
+            android:gravity="left"
+            android:text=""
+            android:textColor="@color/turquesa"
+            android:textSize="22sp"
+            android:visibility="gone" />
+
+        <!-- Selección de Hora -->
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="15dp" />
+
+        <LinearLayout
+            android:id="@+id/layoutHora"
+            android:layout_width="343dp"
+            android:layout_height="82dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/labelHora"
+                android:layout_width="239dp"
+                android:layout_height="69dp"
+                android:drawablePadding="10dp"
+                android:fontFamily="@font/montserrat_bold"
+                android:paddingLeft="20dp"
+                android:text="\nHora de la cita:"
+                android:textColor="@color/turquesa"
+                android:textSize="24sp" />
+
+
+
+            <ImageView
+                android:id="@+id/imgHora"
+                android:layout_width="80dp"
+                android:layout_height="76dp"
+                android:layout_marginEnd="10dp"
+                app:srcCompat="@drawable/ic_calendar" />
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvHoraElegida"
+            android:layout_width="match_parent"
+            android:layout_height="23dp"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="5dp"
+            android:layout_marginBottom="5dp"
+            android:fontFamily="@font/montserrat_bold"
+            android:gravity="left"
+            android:text=""
+            android:textColor="@color/turquesa"
+            android:textSize="22sp"
+            android:visibility="gone" />
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="23dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="76dp"
+            android:orientation="horizontal">
+
+            <Space
+                android:layout_width="17dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1" />
+
+            <!--
+            Botón que registra la cita utilizando los datos
+            seleccionados por el usuario.
+            -->
+            <Button
+                android:id="@+id/agendar"
+                android:layout_width="184dp"
+                android:layout_height="62dp"
+                android:backgroundTint="@color/turquesa_brillante"
+                android:drawableStart="@drawable/ic_addperson"
+                android:drawablePadding="8dp"
+                android:fontFamily="@font/montserrat_bold"
+                android:text="Agendar"
+                android:textColor="#FFFFFF"
+                android:textSize="20dp" />
+
+            <Space
+                android:layout_width="17dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1" />
+
+            <Button
+                android:id="@+id/cancelar2"
+                android:layout_width="184dp"
+                android:layout_height="62dp"
+                android:backgroundTint="@color/turquesa_brillante"
+                android:drawableStart="@drawable/ic_addperson"
+                android:drawablePadding="8dp"
+                android:fontFamily="@font/montserrat_bold"
+                android:text="Cancelar"
+                android:textColor="#FFFFFF"
+                android:textSize="20dp" />
+
+            <Space
+                android:layout_width="17dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!--
+Panel emergente de confirmación.
+Permite visualizar un resumen completo de la cita
+registrada antes de salir de la pantalla.
+-->
+<LinearLayout
+android:id="@+id/layoutConfirmacion"
+android:layout_width="350dp"
+android:layout_height="wrap_content"
+android:orientation="vertical"
+android:background="#FFFFFF"
+android:elevation="10dp"
+android:padding="20dp"
+android:visibility="gone"
+
+app:layout_constraintTop_toTopOf="parent"
+app:layout_constraintBottom_toBottomOf="parent"
+app:layout_constraintStart_toStartOf="parent"
+app:layout_constraintEnd_toEndOf="parent">
+
+<ImageView
+    android:layout_width="120dp"
+    android:layout_height="120dp"
+    android:layout_gravity="center"
+    app:srcCompat="@drawable/ic_appointment"/>
+
+<TextView
+    android:id="@+id/tvMensajeConfirmacion"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center"
+    android:layout_marginTop="20dp"
+    android:fontFamily="@font/montserrat_bold"
+    android:textColor="@color/turquesa"
+    android:textSize="22sp"/>
+
+<Button
+    android:id="@+id/btnSalir"
+    android:layout_width="180dp"
+    android:layout_height="60dp"
+    android:layout_gravity="center"
+    android:layout_marginTop="20dp"
+    android:backgroundTint="@color/turquesa_brillante"
+    android:text="Salir"
+    android:textColor="#FFFFFF"/>
+
+</LinearLayout>
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+

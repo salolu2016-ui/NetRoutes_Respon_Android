@@ -1,0 +1,33 @@
+<!-- Tarea 4
+
+ Diana Luna
+ Diplomado de Diseño y Programación de Apps
+ ING2451 - PROGRAMACIÓN DE APPS PARA ANDROID - (A74)
+ 21/06/2026
+ Reto de aprendizaje 4. Diseño Responsivo: NetRoutes
+ Archivo de estilos y temas de la aplicación NetRoutes.
+
+    Define la configuración visual global de la aplicación mediante
+    la personalización del tema Material Design 3. Se establecen los
+    colores principales utilizados en los componentes gráficos, tales
+    como botones, barras, controles interactivos y otros elementos
+    de la interfaz.
+
+    La separación de los estilos en este archivo permite mantener una
+    apariencia uniforme en toda la aplicación y facilita futuras
+    modificaciones de diseño sin alterar los archivos de actividades
+    o diseños XML.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+<style name="Base.Theme.NetRoutes_Dis_Nav" parent="Theme.Material3.DayNight.NoActionBar">
+
+    <item name="colorPrimary">@color/turquesa_brillante</item>
+    <item name="colorSecondary">@color/turquesa</item>
+    <item name="colorTertiary">@color/turquesa_claro</item>
+
+</style>
+
+<style name="Theme.NetRoutes_Dis_Nav" parent="Base.Theme.NetRoutes_Dis_Nav" />
+
+</resources>
