@@ -24,29 +24,38 @@
         android:textColor="@color/turquesa"
         android:textSize="@dimen/titulo_citas_size" />
 
-    <EditText
-        android:id="@+id/etNuevaCita"
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:layout_marginStart="20dp"
+        android:layout_height="64dp"
         android:layout_marginTop="@dimen/margen_general"
-        android:layout_marginEnd="20dp"
-        android:hint="Ingrese el nombre del contacto"
-        android:inputType="textPersonName"
-        android:paddingStart="12dp"
-        android:paddingEnd="12dp" />
+        android:gravity="center"
+        android:orientation="horizontal">
 
-    <Button
-        android:id="@+id/btnAgregarCita"
-        android:layout_width="@dimen/boton_citas_width"
-        android:layout_height="@dimen/boton_citas_height"
-        android:layout_gravity="center"
-        android:layout_marginTop="10dp"
-        android:backgroundTint="@color/turquesa_brillante"
-        android:fontFamily="@font/montserrat_bold"
-        android:text="Agregar cita"
-        android:textColor="@android:color/white"
-        android:textSize="16sp" />
+        <Button
+            android:id="@+id/btnAgregarCita"
+            android:layout_width="wrap_content"
+            android:layout_height="64dp"
+            android:backgroundTint="@color/turquesa_brillante"
+            android:fontFamily="@font/montserrat_bold"
+            android:text="Agregar cita"
+            android:textColor="@android:color/white"
+            android:textSize="20sp" />
+
+        <Space
+            android:layout_width="20dp"
+            android:layout_height="25dp" />
+
+        <Button
+            android:id="@+id/btnSalirCitas"
+            android:layout_width="170dp"
+            android:layout_height="64dp"
+            android:backgroundTint="@color/turquesa_brillante"
+            android:fontFamily="@font/montserrat_bold"
+            android:text="Salir"
+            android:textColor="@android:color/white"
+            android:textSize="20sp" />
+
+    </LinearLayout>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvCitas"

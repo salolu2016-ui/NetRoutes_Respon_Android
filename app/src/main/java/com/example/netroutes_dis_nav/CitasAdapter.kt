@@ -5,11 +5,12 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.TextView
-import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
 
 class CitasAdapter(
-    private val citas: MutableList<Cita>
+    private val citas: MutableList<CitaEntity>,
+    private val onConfirmarClick: (CitaEntity) -> Unit,
+    private val onAnularClick: (CitaEntity, Int) -> Unit
 ) : RecyclerView.Adapter<CitasAdapter.CitaViewHolder>() {
 
     class CitaViewHolder(itemView: View) :
@@ -43,41 +44,40 @@ class CitasAdapter(
         holder: CitaViewHolder,
         position: Int
     ) {
-
         val cita = citas[position]
 
         holder.tvContactoCita.text = cita.contacto
 
         holder.tvDetalleCita.text =
             "Empresa: ${cita.empresa}\n" +
+                    "Teléfono: ${cita.telefono}\n" +
+                    "Correo: ${cita.correo}\n" +
+                    "Modalidad: ${cita.tipoCita}\n" +
                     "Fecha: ${cita.fecha}\n" +
-                    "Hora: ${cita.hora}"
+                    "Hora: ${cita.hora}\n" +
+                    if (cita.direccion.isNotEmpty()) {
+                        "Dirección: ${cita.direccion}"
+                    } else {
+                        ""
+                    }
 
         holder.btnConfirmarCita.setOnClickListener {
-
-            Toast.makeText(
-                holder.itemView.context,
-                "Cita confirmada",
-                Toast.LENGTH_SHORT
-            ).show()
+            onConfirmarClick(cita)
         }
 
         holder.btnAnularCita.setOnClickListener {
-
-            citas.removeAt(position)
-
-            notifyItemRemoved(position)
-
-            Toast.makeText(
-                holder.itemView.context,
-                "Cita anulada",
-                Toast.LENGTH_SHORT
-            ).show()
+            onAnularClick(cita, holder.adapterPosition)
         }
     }
 
     override fun getItemCount(): Int {
-
         return citas.size
+    }
+
+    fun eliminarEnPosicion(position: Int) {
+        if (position >= 0 && position < citas.size) {
+            citas.removeAt(position)
+            notifyItemRemoved(position)
+        }
     }
 }

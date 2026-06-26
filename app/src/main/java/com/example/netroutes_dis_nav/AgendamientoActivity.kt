@@ -124,7 +124,7 @@ class AgendamientoActivity : AppCompatActivity() {
                 { _, selectedHour, selectedMinute ->
 
                     tvHoraElegida.text =
-                        String.format("Hora: %02d:%02d", selectedHour, selectedMinute)
+                        String.format("%02d:%02d", selectedHour, selectedMinute)
 
                     tvHoraElegida.visibility = View.VISIBLE
                 },
@@ -140,11 +140,34 @@ class AgendamientoActivity : AppCompatActivity() {
 
         btnAgendar.setOnClickListener {
 
+            if (spinnerContacto.selectedItem == null) {
+                Toast.makeText(
+                    this,
+                    "Primero registre un contacto",
+                    Toast.LENGTH_SHORT
+                ).show()
+                return@setOnClickListener
+            }
+
             val contactoSeleccionado =
                 spinnerContacto.selectedItem as ContactoEntity
 
             val fecha = tvFechaElegida.text.toString()
             val hora = tvHoraElegida.text.toString()
+
+            val tipoCita =
+                if (rbVirtual.isChecked) {
+                    "Virtual"
+                } else {
+                    "Presencial"
+                }
+
+            val direccion =
+                if (rbPresencial.isChecked) {
+                    findViewById<EditText>(R.id.etDireccion).text.toString()
+                } else {
+                    ""
+                }
 
             if (rbVirtual.isChecked) {
 
@@ -175,6 +198,22 @@ class AgendamientoActivity : AppCompatActivity() {
             }
 
             layoutConfirmacion.visibility = View.VISIBLE
+
+            val nuevaCita = CitaEntity(
+                contacto = contactoSeleccionado.nombre,
+                empresa = contactoSeleccionado.empresa,
+                telefono = contactoSeleccionado.telefono,
+                correo = contactoSeleccionado.correo,
+                tipoCita = tipoCita,
+                fecha = fecha,
+                hora = hora,
+                direccion = direccion
+            )
+
+            lifecycleScope.launch(Dispatchers.IO) {
+                val db = AppDatabase.getDatabase(this@AgendamientoActivity)
+                db.citaDao().insertar(nuevaCita)
+            }
 
             Toast.makeText(this, "Cita creada correctamente", Toast.LENGTH_SHORT).show()
 

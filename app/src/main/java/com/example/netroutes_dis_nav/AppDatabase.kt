@@ -29,13 +29,22 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 
 @Database(
-    entities = [ContactoEntity::class],
-    version = 1,
+    entities = [
+        ContactoEntity::class,
+        CitaEntity::class,
+        UsuarioEntity::class
+    ],
+    version = 4,
     exportSchema = false
 )
+
 abstract class AppDatabase : RoomDatabase() {
 
     abstract fun contactoDao(): ContactoDao
+
+    abstract fun citaDao(): CitaDao
+
+    abstract fun usuarioDao(): UsuarioDao
 
     companion object {
 
@@ -50,7 +59,8 @@ abstract class AppDatabase : RoomDatabase() {
                     context.applicationContext,
                     AppDatabase::class.java,
                     "netroutes_database"
-                ).build()
+                ).fallbackToDestructiveMigration()
+                    .build()
 
                 INSTANCE = instance
 

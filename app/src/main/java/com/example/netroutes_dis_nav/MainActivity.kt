@@ -31,17 +31,19 @@ import androidx.core.view.WindowInsetsCompat
 import android.content.Intent
 import android.widget.Button
 import android.widget.Toast
+import android.app.AlertDialog
+import android.widget.EditText
+import android.widget.LinearLayout
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
-
-        findViewById<android.view.View>(R.id.main).setOnClickListener {
-            val intent = Intent(this, HomeActivity::class.java)
-            startActivity(intent)
-        }
 
         val btnIngresar = findViewById<Button>(R.id.Ingresar)
         /*
@@ -76,9 +78,7 @@ class MainActivity : AppCompatActivity() {
         */
 
         btnIngresar.setOnClickListener {
-
-            val intent = Intent(this, HomeActivity::class.java)
-            startActivity(intent)
+            mostrarDialogoLogin()
         }
 
         val btnRegistrarse = findViewById<Button>(R.id.Registrarse)
@@ -101,4 +101,89 @@ class MainActivity : AppCompatActivity() {
             insets
         }
     }
+
+    private fun mostrarDialogoLogin() {
+
+        val layout = LinearLayout(this)
+        layout.orientation = LinearLayout.VERTICAL
+        layout.setPadding(50, 20, 50, 10)
+
+        val etEmail = EditText(this)
+        etEmail.hint = "E-mail"
+        etEmail.inputType = android.text.InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS
+
+        val etPassword = EditText(this)
+        etPassword.hint = "Password"
+        etPassword.inputType =
+            android.text.InputType.TYPE_CLASS_TEXT or
+                    android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD
+
+        layout.addView(etEmail)
+        layout.addView(etPassword)
+
+        val dialogo = AlertDialog.Builder(this)
+            .setTitle("Ingrese sus credenciales:")
+            .setView(layout)
+            .setPositiveButton("Continuar", null)
+            .setNegativeButton("Cancelar", null)
+            .create()
+
+        dialogo.setOnShowListener {
+
+            val btnContinuar =
+                dialogo.getButton(AlertDialog.BUTTON_POSITIVE)
+
+            btnContinuar.setOnClickListener {
+
+                val email = etEmail.text.toString().trim()
+                val password = etPassword.text.toString().trim()
+
+                if (email.isEmpty() || password.isEmpty()) {
+                    Toast.makeText(
+                        this,
+                        "Ingrese email y password",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                    return@setOnClickListener
+                }
+
+                lifecycleScope.launch(Dispatchers.IO) {
+
+                    val db = AppDatabase.getDatabase(this@MainActivity)
+
+                    val usuario =
+                        db.usuarioDao().validarLogin(email, password)
+
+                    withContext(Dispatchers.Main) {
+
+                        if (usuario != null) {
+                            Toast.makeText(
+                                this@MainActivity,
+                                "Ingreso exitoso",
+                                Toast.LENGTH_SHORT
+                            ).show()
+
+                            dialogo.dismiss()
+
+                            val intent = Intent(
+                                this@MainActivity,
+                                HomeActivity::class.java
+                            )
+                            startActivity(intent)
+
+                        } else {
+                            Toast.makeText(
+                                this@MainActivity,
+                                "No hay un usuario con esos datos",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        }
+                    }
+                }
+            }
+        }
+
+        dialogo.show()
+    }
+
 }

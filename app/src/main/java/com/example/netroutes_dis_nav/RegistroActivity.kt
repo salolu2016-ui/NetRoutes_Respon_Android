@@ -32,6 +32,10 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import android.widget.EditText
 import android.widget.Toast
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class RegistroActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -50,20 +54,59 @@ class RegistroActivity : AppCompatActivity() {
 
         btnEnviar.setOnClickListener {
 
-            val usuario = Usuario(
-                nombre = etNombre.text.toString(),
-                email = etEmail.text.toString(),
-                password = etPassword.text.toString(),
-                telefono = etTelefono.text.toString()
-            )
+            val nombre = etNombre.text.toString().trim()
+            val email = etEmail.text.toString().trim()
+            val password = etPassword.text.toString().trim()
+            val telefono = etTelefono.text.toString().trim()
 
-            UsuarioRepository.agregar(usuario)
+            if (nombre.isEmpty() || email.isEmpty() || password.isEmpty() || telefono.isEmpty()) {
+                Toast.makeText(
+                    this,
+                    "Complete todos los campos",
+                    Toast.LENGTH_SHORT
+                ).show()
+                return@setOnClickListener
+            }
 
-            val intent = Intent(this, HomeActivity::class.java)
-            startActivity(intent)
-            finish()
+            lifecycleScope.launch(Dispatchers.IO) {
 
-           // Toast.makeText(this, "Usuario registrado correctamente", Toast.LENGTH_SHORT).show()
+                val db = AppDatabase.getDatabase(this@RegistroActivity)
+
+                val usuarioExistente =
+                    db.usuarioDao().buscarPorEmail(email)
+
+                if (usuarioExistente != null) {
+                    withContext(Dispatchers.Main) {
+                        Toast.makeText(
+                            this@RegistroActivity,
+                            "El correo ya está registrado",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                    return@launch
+                }
+
+                val usuario = UsuarioEntity(
+                    nombre = nombre,
+                    email = email,
+                    password = password,
+                    telefono = telefono
+                )
+
+                db.usuarioDao().insertar(usuario)
+
+                withContext(Dispatchers.Main) {
+                    Toast.makeText(
+                        this@RegistroActivity,
+                        "Usuario registrado correctamente",
+                        Toast.LENGTH_SHORT
+                    ).show()
+
+                    val intent = Intent(this@RegistroActivity, HomeActivity::class.java)
+                    startActivity(intent)
+                    finish()
+                }
+            }
         }
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->

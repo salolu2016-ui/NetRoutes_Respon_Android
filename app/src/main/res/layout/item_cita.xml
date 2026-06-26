@@ -34,27 +34,27 @@
 
         <Button
             android:id="@+id/btnConfirmarCita"
-            android:layout_width="0dp"
-            android:layout_height="48dp"
+            android:layout_width="12dp"
+            android:layout_height="42dp"
             android:layout_weight="1"
-            android:backgroundTint="@color/turquesa_brillante"
+            android:backgroundTint="@color/turquesa_claro"
             android:text="Confirmar"
             android:textColor="@android:color/white"
-            android:textSize="13sp" />
+            android:textSize="15sp" />
 
         <Space
-            android:layout_width="10dp"
+            android:layout_width="29dp"
             android:layout_height="wrap_content" />
 
         <Button
             android:id="@+id/btnAnularCita"
-            android:layout_width="0dp"
-            android:layout_height="48dp"
+            android:layout_width="12dp"
+            android:layout_height="42dp"
             android:layout_weight="1"
-            android:backgroundTint="@color/turquesa_brillante"
+            android:backgroundTint="@color/turquesa_claro"
             android:text="Anular"
             android:textColor="@android:color/white"
-            android:textSize="13sp" />
+            android:textSize="15sp" />
 
     </LinearLayout>
 

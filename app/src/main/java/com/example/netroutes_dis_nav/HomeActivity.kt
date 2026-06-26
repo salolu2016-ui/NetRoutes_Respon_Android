@@ -35,11 +35,6 @@ class HomeActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_home)
 
-        findViewById<android.view.View>(R.id.layoutHomeContenido).setOnClickListener {
-            val intent = Intent(this, CitasActivity::class.java)
-            startActivity(intent)
-        }
-
         val btnIrAgenda = findViewById<Button>(R.id.btnIrAgenda)
 
         btnIrAgenda.setOnClickListener {

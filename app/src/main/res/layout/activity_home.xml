@@ -38,49 +38,81 @@ La aplicación permite al usuario:
         android:padding="0dp">
 
         <!-- Banner de NetRoutes -->
-
-
-        <!-- Imagen Agenda -->
         <ImageView
             android:id="@+id/imageView2"
             android:layout_width="wrap_content"
             android:layout_height="144dp"
             app:srcCompat="@drawable/banner_netroutes" />
 
-        <ImageView
-            android:id="@+id/imgAgenda"
-            android:layout_width="176dp"
-            android:layout_height="136dp"
-            android:layout_marginTop="16dp"
-            android:contentDescription="Agenda"
-            android:src="@drawable/foto_agenda_nr" />
+        <include
+            android:id="@+id/includeBannerRecordatorio"
+            layout="@layout/banner_recordatorio" />
 
-        <Button
-            android:id="@+id/btnIrAgenda"
-            android:layout_width="220dp"
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="46dp" />
+
+        <!-- Contenedor Agenda y Contactos -->
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Ir a Agenda"
-            android:textSize="18dp"
-            />
-
-        <!-- Imagen Contactos -->
-        <ImageView
-            android:id="@+id/imgContactos"
-            android:layout_width="176dp"
-            android:layout_height="136dp"
             android:layout_marginTop="16dp"
-            android:contentDescription="Contactos"
-            android:src="@drawable/foto_contactos_nr" />
+            android:gravity="center"
+            android:orientation="horizontal">
 
-        <Button
-            android:id="@+id/btnContactos"
-            android:layout_width="220dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Gestionar Contactos"
-            android:textSize="18dp"
-            />
+            <!-- Bloque Agenda -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:id="@+id/imgAgenda"
+                    android:layout_width="140dp"
+                    android:layout_height="120dp"
+                    android:contentDescription="Agenda"
+                    android:src="@drawable/foto_agenda_nr" />
+
+                <Button
+                    android:id="@+id/btnIrAgenda"
+                    android:layout_width="160dp"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="8dp"
+                    android:text="Agendar"
+                    android:textSize="16sp" />
+            </LinearLayout>
+
+            <!-- Bloque Contactos -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:id="@+id/imgContactos"
+                    android:layout_width="140dp"
+                    android:layout_height="120dp"
+                    android:contentDescription="Contactos"
+                    android:src="@drawable/foto_contactos_nr" />
+
+                <Button
+                    android:id="@+id/btnContactos"
+                    android:layout_width="170dp"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="8dp"
+                    android:text="Contactos"
+                    android:textSize="16sp" />
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="18dp" />
 
         <ImageView
             android:id="@+id/imgCitasProgramadas"
@@ -105,11 +137,11 @@ La aplicación permite al usuario:
 
         <Space
             android:layout_width="match_parent"
-            android:layout_height="8dp" />
+            android:layout_height="45dp" />
 
         <LinearLayout
-            android:layout_width="352dp"
-            android:layout_height="wrap_content"
+            android:layout_width="330dp"
+            android:layout_height="53dp"
             android:orientation="horizontal">
 
             <Space
@@ -119,14 +151,14 @@ La aplicación permite al usuario:
 
             <Button
                 android:id="@+id/btnSalir"
-                android:layout_width="117dp"
+                android:layout_width="154dp"
                 android:layout_height="50dp"
+                android:layout_marginBottom="24dp"
                 android:backgroundTint="@color/turquesa_brillante"
                 android:fontFamily="@font/montserrat_bold"
                 android:text="Salir"
                 android:textColor="@android:color/white"
-                android:textSize="18sp"
-                android:layout_marginBottom="24dp"/>
+                android:textSize="18sp" />
 
         </LinearLayout>
 
