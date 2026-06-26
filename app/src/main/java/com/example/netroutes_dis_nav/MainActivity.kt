@@ -33,7 +33,6 @@ import android.widget.Button
 import android.widget.Toast
 import android.app.AlertDialog
 import android.widget.EditText
-import android.widget.LinearLayout
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -46,36 +45,6 @@ class MainActivity : AppCompatActivity() {
         setContentView(R.layout.activity_main)
 
         val btnIngresar = findViewById<Button>(R.id.Ingresar)
-        /*
-                btnIngresar.setOnClickListener {
-                    Toast.makeText(
-                        this,
-                        "Login en construcción",
-                        Toast.LENGTH_SHORT
-                    ).show()
-                }
-
-                  val btnRegistrarse = findViewById<Button>(R.id.Registrarse)
-
-
-                        startActivity(intent)
-                        overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
-
-                        btnIngresar.setOnClickListener {
-
-                            val intent = Intent(this, RegistroActivity::class.java)
-                            startActivity(intent)
-                            Toast.makeText(this, "Usuario registrado correctamente", Toast.LENGTH_SHORT).show()
-                        }
-
-
-                btnRegistrarse.setOnClickListener {
-
-                    val intent = Intent(this, RegistroActivity::class.java)
-                    startActivity(intent)
-                    Toast.makeText(this, "Registre sus datos", Toast.LENGTH_SHORT).show()
-                }
-        */
 
         btnIngresar.setOnClickListener {
             mostrarDialogoLogin()
@@ -104,80 +73,81 @@ class MainActivity : AppCompatActivity() {
 
     private fun mostrarDialogoLogin() {
 
-        val layout = LinearLayout(this)
-        layout.orientation = LinearLayout.VERTICAL
-        layout.setPadding(50, 20, 50, 10)
+        val view = layoutInflater.inflate(
+            R.layout.dialog_login,
+            null
+        )
 
-        val etEmail = EditText(this)
-        etEmail.hint = "E-mail"
-        etEmail.inputType = android.text.InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS
+        val etEmail =
+            view.findViewById<EditText>(R.id.etDialogLoginEmail)
 
-        val etPassword = EditText(this)
-        etPassword.hint = "Password"
-        etPassword.inputType =
-            android.text.InputType.TYPE_CLASS_TEXT or
-                    android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD
+        val etPassword =
+            view.findViewById<EditText>(R.id.etDialogLoginPassword)
 
-        layout.addView(etEmail)
-        layout.addView(etPassword)
+        val btnCancelar =
+            view.findViewById<Button>(R.id.btnCancelarLogin)
+
+        val btnContinuar =
+            view.findViewById<Button>(R.id.btnContinuarLogin)
 
         val dialogo = AlertDialog.Builder(this)
-            .setTitle("Ingrese sus credenciales:")
-            .setView(layout)
-            .setPositiveButton("Continuar", null)
-            .setNegativeButton("Cancelar", null)
+            .setView(view)
             .create()
 
         dialogo.setOnShowListener {
+            dialogo.window?.setBackgroundDrawableResource(
+                android.R.color.transparent
+            )
+        }
 
-            val btnContinuar =
-                dialogo.getButton(AlertDialog.BUTTON_POSITIVE)
+        btnCancelar.setOnClickListener {
+            dialogo.dismiss()
+        }
 
-            btnContinuar.setOnClickListener {
+        btnContinuar.setOnClickListener {
 
-                val email = etEmail.text.toString().trim()
-                val password = etPassword.text.toString().trim()
+            val email = etEmail.text.toString().trim()
+            val password = etPassword.text.toString().trim()
 
-                if (email.isEmpty() || password.isEmpty()) {
-                    Toast.makeText(
-                        this,
-                        "Ingrese email y password",
-                        Toast.LENGTH_SHORT
-                    ).show()
-                    return@setOnClickListener
-                }
+            if (email.isEmpty() || password.isEmpty()) {
+                Toast.makeText(
+                    this,
+                    "Ingrese email y password",
+                    Toast.LENGTH_SHORT
+                ).show()
+                return@setOnClickListener
+            }
 
-                lifecycleScope.launch(Dispatchers.IO) {
+            lifecycleScope.launch(Dispatchers.IO) {
 
-                    val db = AppDatabase.getDatabase(this@MainActivity)
+                val db = AppDatabase.getDatabase(this@MainActivity)
 
-                    val usuario =
-                        db.usuarioDao().validarLogin(email, password)
+                val usuario =
+                    db.usuarioDao().validarLogin(email, password)
 
-                    withContext(Dispatchers.Main) {
+                withContext(Dispatchers.Main) {
 
-                        if (usuario != null) {
-                            Toast.makeText(
-                                this@MainActivity,
-                                "Ingreso exitoso",
-                                Toast.LENGTH_SHORT
-                            ).show()
+                    if (usuario != null) {
+                        Toast.makeText(
+                            this@MainActivity,
+                            "Ingreso exitoso",
+                            Toast.LENGTH_SHORT
+                        ).show()
 
-                            dialogo.dismiss()
+                        dialogo.dismiss()
 
-                            val intent = Intent(
-                                this@MainActivity,
-                                HomeActivity::class.java
-                            )
-                            startActivity(intent)
+                        val intent = Intent(
+                            this@MainActivity,
+                            HomeActivity::class.java
+                        )
+                        startActivity(intent)
 
-                        } else {
-                            Toast.makeText(
-                                this@MainActivity,
-                                "No hay un usuario con esos datos",
-                                Toast.LENGTH_SHORT
-                            ).show()
-                        }
+                    } else {
+                        Toast.makeText(
+                            this@MainActivity,
+                            "No hay un usuario con esos datos",
+                            Toast.LENGTH_SHORT
+                        ).show()
                     }
                 }
             }

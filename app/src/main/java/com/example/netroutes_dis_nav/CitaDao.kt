@@ -20,4 +20,16 @@ interface CitaDao {
     @Query("UPDATE citas SET confirmada = 1, recordatorioCerrado = 0 WHERE id = :id")
     fun confirmarCita(id: Int)
 
+    @Query("""
+    SELECT * FROM citas
+    WHERE confirmada = 1
+      AND recordatorioCerrado = 0
+    ORDER BY fecha, hora
+    LIMIT 1
+""")
+    fun obtenerRecordatorioPendiente(): CitaEntity?
+
+    @Query("UPDATE citas SET recordatorioCerrado = 1 WHERE id = :id")
+    fun cerrarRecordatorio(id: Int)
+
 }

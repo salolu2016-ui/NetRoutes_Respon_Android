@@ -1,10 +1,14 @@
 package com.example.netroutes_dis_nav
 
+import android.content.Intent
+import android.net.Uri
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import android.widget.ImageButton
 import android.widget.TextView
+import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
 
 class CitasAdapter(
@@ -27,6 +31,9 @@ class CitasAdapter(
 
         val btnAnularCita: Button =
             itemView.findViewById(R.id.btnAnularCita)
+
+        val btnMapaCita: ImageButton =
+            itemView.findViewById(R.id.btnMapaCita)
     }
 
     override fun onCreateViewHolder(
@@ -67,6 +74,35 @@ class CitasAdapter(
 
         holder.btnAnularCita.setOnClickListener {
             onAnularClick(cita, holder.adapterPosition)
+        }
+
+        if (
+            cita.tipoCita.equals("Presencial", ignoreCase = true)
+            && cita.direccion.isNotEmpty()
+        ) {
+            holder.btnMapaCita.visibility = View.VISIBLE
+
+            holder.btnMapaCita.setOnClickListener {
+                val context = holder.itemView.context
+                val uri = Uri.parse(
+                    "geo:0,0?q=${Uri.encode(cita.direccion)}"
+                )
+
+                val intent = Intent(Intent.ACTION_VIEW, uri)
+
+                try {
+                    context.startActivity(intent)
+                } catch (e: Exception) {
+                    Toast.makeText(
+                        context,
+                        "No se pudo abrir Google Maps",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            }
+
+        } else {
+            holder.btnMapaCita.visibility = View.GONE
         }
     }
 

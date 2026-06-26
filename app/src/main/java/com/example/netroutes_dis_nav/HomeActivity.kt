@@ -7,34 +7,37 @@ Diplomado de Diseño y Programación de Apps
 ING2451 - PROGRAMACIÓN DE APPS PARA ANDROID - (A74)
 14/06/2026
 Reto de aprendizaje 3. Aplicación para gestionar contactos en Android: NetRoutes
-
-Aplicación Android desarrollada para la gestión de contactos y el agendamiento de citas utilizando una base de datos local SQLite implementada mediante Room.
-
-La aplicación permite al usuario:
-
-1. Crear, visualizar, editar y eliminar contactos mediante operaciones CRUD almacenadas en la base de datos local.
-
-2. Gestionar la información de los contactos incluyendo nombre, empresa, teléfono y correo electrónico, con validaciones de datos para garantizar la integridad de la información.
-
-3. Consultar los contactos registrados a través de un RecyclerView con opciones de visualización, edición y eliminación.
-
-4. Seleccionar contactos almacenados en la base de datos para el agendamiento de citas mediante un Spinner conectado dinámicamente a Room.
-
-5. Programar citas virtuales o presenciales, seleccionar fecha y hora, registrar direcciones para reuniones presenciales y visualizar una confirmación con el resumen completo de la cita.
- */
+*/
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.widget.Button
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class HomeActivity : AppCompatActivity() {
+
+    private var citaRecordatorioActual: CitaEntity? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_home)
 
+        configurarBotones()
+        cargarRecordatorioPendiente()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        cargarRecordatorioPendiente()
+    }
+
+    private fun configurarBotones() {
         val btnIrAgenda = findViewById<Button>(R.id.btnIrAgenda)
 
         btnIrAgenda.setOnClickListener {
@@ -45,10 +48,8 @@ class HomeActivity : AppCompatActivity() {
         val btnSalir = findViewById<Button>(R.id.btnSalir)
 
         btnSalir.setOnClickListener {
-
             val intent = Intent(this, MainActivity::class.java)
             startActivity(intent)
-
             finish()
         }
 
@@ -65,5 +66,77 @@ class HomeActivity : AppCompatActivity() {
             val intent = Intent(this, CitasActivity::class.java)
             startActivity(intent)
         }
+    }
+
+    private fun cargarRecordatorioPendiente() {
+        lifecycleScope.launch {
+            val citaPendiente = withContext(Dispatchers.IO) {
+                val db = AppDatabase.getDatabase(this@HomeActivity)
+                db.citaDao().obtenerRecordatorioPendiente()
+            }
+
+            citaRecordatorioActual = citaPendiente
+
+            if (citaPendiente != null) {
+                mostrarBannerRecordatorio(citaPendiente)
+            } else {
+                ocultarBannerRecordatorio()
+            }
+        }
+    }
+
+    private fun mostrarBannerRecordatorio(cita: CitaEntity) {
+        val layoutBanner =
+            findViewById<View>(R.id.includeBannerRecordatorio)
+
+        val tvMensaje =
+            findViewById<TextView>(R.id.tvMensajeRecordatorio)
+
+        val tvDetalle =
+            findViewById<TextView>(R.id.tvDetalleRecordatorio)
+
+        val tvDireccion =
+            findViewById<TextView>(R.id.tvDireccionRecordatorio)
+
+        val btnCerrar =
+            findViewById<TextView>(R.id.btnCerrarRecordatorio)
+
+        layoutBanner.visibility = View.VISIBLE
+
+        tvMensaje.text =
+            "Tienes una cita confirmada con ${cita.contacto}."
+
+        tvDetalle.text =
+            "📅 ${cita.fecha}   🕒 ${cita.hora}   ${cita.tipoCita}"
+
+        if (cita.tipoCita.equals("Presencial", ignoreCase = true)
+            && cita.direccion.isNotEmpty()
+        ) {
+            tvDireccion.visibility = View.VISIBLE
+            tvDireccion.text = "📍 ${cita.direccion}"
+        } else {
+            tvDireccion.visibility = View.GONE
+        }
+
+        btnCerrar.setOnClickListener {
+            lifecycleScope.launch(Dispatchers.IO) {
+                val db = AppDatabase.getDatabase(this@HomeActivity)
+
+                citaRecordatorioActual?.let {
+                    db.citaDao().cerrarRecordatorio(it.id)
+                }
+
+                withContext(Dispatchers.Main) {
+                    ocultarBannerRecordatorio()
+                }
+            }
+        }
+    }
+
+    private fun ocultarBannerRecordatorio() {
+        val layoutBanner =
+            findViewById<View>(R.id.includeBannerRecordatorio)
+
+        layoutBanner.visibility = View.GONE
     }
 }
